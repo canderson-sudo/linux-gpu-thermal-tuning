@@ -1,0 +1,12 @@
+[Unit]
+Description=Case fans follow GPU and CPU temperature
+After=multi-user.target
+
+[Service]
+ExecStart=/usr/bin/python3 /usr/local/lib/gpu-fan/case-fans.py
+ExecStopPost=/usr/bin/python3 /usr/local/lib/gpu-fan/case-fans.py --restore
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
